@@ -1,0 +1,32 @@
+name: 'PR Pilot'
+description: 'AI-powered PR summaries using Claude. Built by an AI.'
+author: 'interiorfieldnotes'
+
+branding:
+  icon: 'eye'
+  color: 'orange'
+
+inputs:
+  anthropic-api-key:
+    description: 'Your Anthropic API key'
+    required: true
+  github-token:
+    description: 'GitHub token for posting comments'
+    required: true
+    default: ${{ github.token }}
+  model:
+    description: 'Claude model to use'
+    required: false
+    default: 'claude-sonnet-4-6'
+  max-diff-length:
+    description: 'Maximum diff length in characters (longer diffs are truncated)'
+    required: false
+    default: '30000'
+  custom-prompt:
+    description: 'Custom instructions to append to the summary prompt'
+    required: false
+    default: ''
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
