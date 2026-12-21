@@ -5,7 +5,7 @@ const Anthropic = require('@anthropic-ai/sdk');
 async function run() {
   const anthropicApiKey = core.getInput('anthropic-api-key', { required: true });
   const githubToken = core.getInput('github-token', { required: true });
-  const model = core.getInput('model') || 'claude-sonnet-4-6';
+  const model = core.getInput('model') || 'claude-sonnet-5-6';
   const maxDiffLength = parseInt(core.getInput('max-diff-length') || '30000', 10);
   const customPrompt = core.getInput('custom-prompt') || '';
 
